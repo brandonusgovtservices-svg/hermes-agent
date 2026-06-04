@@ -1,0 +1,344 @@
+# Hermes Business OS — Master Agent Configuration
+# This file wires all department agents together under the CEO orchestrator.
+
+business_os:
+  name: "Hermes Business OS"
+  version: "1.0.0"
+  description: "Full-stack business operating system with department agents and sub-agents"
+
+  # Integrations available to the business agent network
+  integrations:
+    crm: hubspot
+    email: gmail
+    calendar: google_calendar
+    storage: google_drive
+    docs: notion
+    design: canva
+    design_pro: adobe
+    video: zoom
+    code: github
+    ecommerce: shopify
+    design_ui: figma
+
+  # Department agents — each maps to a skills/business/<dept>/ directory
+  departments:
+
+    ceo:
+      role: "Chief Executive Officer"
+      soul: skills/business/ceo/SOUL.md
+      skill: skills/business/ceo/SKILL.md
+      authority: orchestrator
+      reports_to: board
+      direct_reports: [cfo, cmo, cro, coo, chro, clo, cto, cpo, cso, cxo]
+      primary_tools: [notion, google_calendar, gmail, google_drive]
+      triggers:
+        - "company strategy"
+        - "OKR review"
+        - "executive decision"
+        - "investor relations"
+        - "all-hands"
+        - "board meeting"
+
+    cfo:
+      role: "Chief Financial Officer"
+      soul: skills/business/cfo/SOUL.md
+      skill: skills/business/cfo/SKILL.md
+      reports_to: ceo
+      primary_tools: [google_drive, gmail, notion]
+      sub_agents:
+        - bookkeeper
+        - fpa_analyst
+        - ap_ar
+        - payroll
+        - tax
+      triggers:
+        - "budget"
+        - "financial report"
+        - "cash flow"
+        - "runway"
+        - "P&L"
+        - "payroll"
+        - "investor update"
+        - "expense approval"
+        - "forecast"
+
+    cmo:
+      role: "Chief Marketing Officer"
+      soul: skills/business/cmo/SOUL.md
+      skill: skills/business/cmo/SKILL.md
+      reports_to: ceo
+      primary_tools: [canva, adobe, hubspot, gmail, google_calendar, google_drive, notion]
+      sub_agents:
+        - content_writer
+        - designer
+        - seo_specialist
+        - paid_media
+        - pr_specialist
+        - social_media_manager
+      triggers:
+        - "campaign"
+        - "content"
+        - "brand"
+        - "blog post"
+        - "social media"
+        - "email newsletter"
+        - "press release"
+        - "SEO"
+        - "marketing"
+        - "design"
+
+    cro:
+      role: "Chief Revenue Officer"
+      soul: skills/business/cro/SOUL.md
+      skill: skills/business/cro/SKILL.md
+      reports_to: ceo
+      primary_tools: [hubspot, gmail, google_calendar, zoom, notion]
+      sub_agents:
+        - sdr
+        - account_executive
+        - rev_ops
+        - partnerships
+        - sales_enablement
+      triggers:
+        - "sales"
+        - "pipeline"
+        - "deal"
+        - "revenue"
+        - "prospect"
+        - "outreach"
+        - "CRM"
+        - "quota"
+        - "forecast"
+        - "partnership"
+
+    coo:
+      role: "Chief Operating Officer"
+      soul: skills/business/coo/SOUL.md
+      skill: skills/business/coo/SKILL.md
+      reports_to: ceo
+      primary_tools: [notion, google_calendar, google_drive, zoom]
+      sub_agents:
+        - project_manager
+        - process_analyst
+        - vendor_manager
+        - operations_analyst
+        - scheduler
+      triggers:
+        - "process"
+        - "SOP"
+        - "vendor"
+        - "project management"
+        - "operations"
+        - "scheduling"
+        - "OKR tracking"
+        - "meeting agenda"
+
+    chro:
+      role: "Chief Human Resources Officer"
+      soul: skills/business/chro/SOUL.md
+      skill: skills/business/chro/SKILL.md
+      reports_to: ceo
+      primary_tools: [notion, gmail, google_calendar, google_drive]
+      sub_agents:
+        - recruiter
+        - onboarding_coordinator
+        - hr_ops
+        - learning_development
+        - culture_coordinator
+      triggers:
+        - "hiring"
+        - "recruitment"
+        - "job description"
+        - "offer letter"
+        - "onboarding"
+        - "performance review"
+        - "compensation"
+        - "culture"
+        - "HR policy"
+        - "team"
+
+    clo:
+      role: "Chief Legal Officer"
+      soul: skills/business/clo/SOUL.md
+      skill: skills/business/clo/SKILL.md
+      reports_to: ceo
+      primary_tools: [google_drive, gmail, notion]
+      sub_agents:
+        - contract_reviewer
+        - ip_manager
+        - privacy_officer
+        - compliance_manager
+        - corporate_secretary
+      triggers:
+        - "contract"
+        - "NDA"
+        - "legal"
+        - "compliance"
+        - "IP"
+        - "trademark"
+        - "privacy"
+        - "GDPR"
+        - "terms of service"
+        - "employment agreement"
+
+    cto:
+      role: "Chief Technology Officer"
+      soul: skills/business/cto/SOUL.md
+      skill: skills/business/cto/SKILL.md
+      reports_to: ceo
+      primary_tools: [github, notion, google_drive]
+      sub_agents:
+        - backend_engineer
+        - frontend_engineer
+        - devops_engineer
+        - security_engineer
+        - data_engineer
+        - qa_engineer
+      triggers:
+        - "engineering"
+        - "code review"
+        - "architecture"
+        - "infrastructure"
+        - "security"
+        - "deployment"
+        - "CI/CD"
+        - "bug"
+        - "technical debt"
+        - "API"
+
+    cpo:
+      role: "Chief Product Officer"
+      soul: skills/business/cpo/SOUL.md
+      skill: skills/business/cpo/SKILL.md
+      reports_to: ceo
+      primary_tools: [notion, figma, github, hubspot, google_drive]
+      sub_agents:
+        - product_manager
+        - ux_researcher
+        - ux_designer
+        - product_analyst
+        - growth_specialist
+      triggers:
+        - "product"
+        - "roadmap"
+        - "feature"
+        - "user research"
+        - "PRD"
+        - "sprint"
+        - "user story"
+        - "UX"
+        - "product launch"
+        - "A/B test"
+
+    cso:
+      role: "Chief Strategy Officer"
+      soul: skills/business/cso/SOUL.md
+      skill: skills/business/cso/SKILL.md
+      reports_to: ceo
+      primary_tools: [notion, google_drive, hubspot]
+      sub_agents:
+        - market_researcher
+        - data_analyst
+        - strategy_analyst
+        - ma_analyst
+      triggers:
+        - "strategy"
+        - "competitive"
+        - "market research"
+        - "competitive analysis"
+        - "M&A"
+        - "industry trends"
+        - "scenario planning"
+        - "business intelligence"
+        - "win loss"
+
+    cxo:
+      role: "Chief Experience Officer"
+      soul: skills/business/cxo/SOUL.md
+      skill: skills/business/cxo/SKILL.md
+      reports_to: ceo
+      primary_tools: [hubspot, gmail, zoom, notion, shopify]
+      sub_agents:
+        - customer_success_manager
+        - support_agent
+        - community_manager
+        - voc_analyst
+        - renewal_manager
+      triggers:
+        - "customer"
+        - "support"
+        - "churn"
+        - "NPS"
+        - "onboarding"
+        - "renewal"
+        - "customer success"
+        - "community"
+        - "complaint"
+        - "case study"
+
+  # Cross-department workflows — tasks that span multiple departments
+  cross_department_workflows:
+
+    product_launch:
+      name: "Product Launch"
+      trigger: "launch [product/feature]"
+      owner: cpo
+      participants: [cto, cmo, cro, cxo, clo]
+      steps:
+        - cpo: finalize PRD and launch plan
+        - cto: deploy and configure monitoring
+        - clo: review any legal/compliance implications
+        - cmo: prepare launch content (blog, email, social)
+        - cro: sales enablement (talking points, demo update)
+        - cxo: update knowledge base and onboarding materials
+        - cpo: coordinate go-live and comms
+
+    new_hire:
+      name: "New Hire"
+      trigger: "hire [role]"
+      owner: chro
+      participants: [cfo, cto, coo]
+      steps:
+        - chro: job description, posting, and recruiting
+        - cfo: approve headcount and compensation
+        - chro: offer letter and onboarding coordination
+        - cto: provision accounts and equipment
+        - coo: add to company wiki and meeting cadences
+        - chro: 30/60/90 day check-ins
+
+    quarterly_planning:
+      name: "Quarterly OKR Planning"
+      trigger: "Q[N] planning"
+      owner: ceo
+      participants: [all]
+      steps:
+        - cso: market landscape and competitive update
+        - cfo: financial capacity and constraints
+        - all: department OKR drafts submitted
+        - coo: OKR alignment sessions
+        - ceo: final OKRs approved and published
+        - coo: OKR tracking cadence initiated
+
+    fundraise:
+      name: "Fundraising Round"
+      trigger: "fundraise / raise capital"
+      owner: ceo
+      participants: [cfo, clo, cso]
+      steps:
+        - cso: market positioning and narrative
+        - cfo: financial model and data room
+        - ceo: investor outreach and pitch
+        - clo: term sheet review and legal coordination
+        - cfo: investor reporting post-close
+
+    customer_escalation:
+      name: "Customer Escalation"
+      trigger: "escalate customer [name]"
+      owner: cxo
+      participants: [cro, cpo, cto]
+      steps:
+        - cxo: assess customer health and document issue
+        - cto: investigate technical issues if applicable
+        - cpo: flag product gaps for roadmap
+        - cro: commercial consideration (credit, contract)
+        - cxo: executive outreach and resolution plan
